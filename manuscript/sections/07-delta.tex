@@ -1,0 +1,49 @@
+\section{Small slope: Ramanujan's \texorpdfstring{$\Delta$}{Delta}}\label{sec:delta}
+
+Let
+\[
+  \Delta(\tau)=\eta(\tau)^{24}=q\,f(q)^{24}=\sum_{n\ge1}\tau(n)q^n ,
+\]
+of weight $w=12$, level $1$ and trivial character, so $s=11$. Since
+$\tau(5)=4830=2\cdot3\cdot5\cdot7\cdot23$ and $\tau(7)=-16744=-2^3\cdot7\cdot13\cdot23$,
+\[
+  v_5(\tau(5))=v_7(\tau(7))=1<\tfrac{11}{2},
+\]
+so \cref{thm:small} applies at $p=5,7$ with $t=1$ and unit $u_p=\tau(p)/p$.
+
+Fix $p\in\{5,7\}$, $k\ge2$ and integers $B,C\ge1$. For $a\ge0$ define
+\[
+  D^{(k)}_a(q)=f(q)^{24}\,f(q^k)^{p^aB}\,f(q)^{-p^aC}=\sum_{n\ge0}d^{(k)}_a(n)q^n ,
+\]
+which is $f(q^k)^{p^aB}/f(q)^{p^aC-24}$ when $p^aC>24$.
+
+\begin{theorem}[Congruences from $\Delta$]\label{thm:delta}
+With $p,k,B,C$ as above, let $A\ge1$. For all $n\ge0$ and $1\le j\le A$,
+\[
+  d^{(k)}_A(p^jn+p^j-1)\equiv0\pmod{p^{\min\{A-j+1,\,j\}}};
+\]
+in particular $d^{(k)}_{2j-1}(p^jn+p^j-1)\equiv0\pmod{p^j}$. If $A\ge2j$, then
+\[
+  \frac{d^{(k)}_A(p^jn+p^j-1)}{p^j}\equiv u_p^j\,d^{(k)}_{A-j}(n)\pmod{p^{\min\{A-2j+1,\,9\}}},
+\]
+and therefore $v_p\bigl(d^{(k)}_A(p^j-1)\bigr)=j$.
+\end{theorem}
+
+\begin{proof}
+For $\Delta=q\,f(q)^{24}$, \cref{lem:shifted} applies with $d=\nu=1$, $b_j=p^j-1$
+and $\rho_j=1$, so $\Delta|U_p^j=q\,S_{p^j,p^j-1}f^{24}$. \Cref{thm:small} gives
+\[
+  p^{-j}S_{p^j,p^j-1}f(q)^{24}\equiv u_p^jf(q)^{24}\pmod{p^9}.
+\]
+\Cref{thm:transfer} gives the first congruence, with $e_j=j$. For the second,
+\cref{thm:transfer} at level $j$ and division by $p^j$ leave the modulus
+$p^{A-2j+1}$, and $W_{A-j}(q)f(q)^{24}=D^{(k)}_{A-j}(q)$; combining with the
+displayed congruence gives the claim. Setting $n=0$ and using
+$d^{(k)}_{A-j}(0)=1$ gives the valuation.
+\end{proof}
+
+For example, $p=5$, $j=2$, $A=3$ and $B=C=1$ give, for every $k\ge2$,
+\[
+  c_{k,125,101}(25n+24)\equiv0\pmod{25},
+\]
+and $p=5$, $j=2$, $A=4$ give $v_5\bigl(c_{k,625,601}(24)\bigr)=2$.

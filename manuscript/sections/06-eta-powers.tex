@@ -1,0 +1,129 @@
+\section{The case \texorpdfstring{$a(p)=0$}{a(p)=0}: exceptional eta-powers}\label{sec:eta}
+
+Serre's study of lacunary eta-powers \cite{Serre} singles out the even
+exponents $2,4,6,8,10,14,26$. For $r=2$ the weight is $1$ and the factor
+$p^{w-1}$ is trivial, so we consider $r=4,6,8,10,14,26$. For each such $r$ let
+$d$, $\nu$, $w$ be as in \cref{tab:eta}, and put
+\[
+  Q_r(q)=f(q)^r,\qquad G_{r,d}(\tau)=\eta(d\tau)^r=q^\nu Q_r(q^d).
+\]
+$G_{r,d}$ is a cusp form of weight $w=r/2$ whose nebentypus is $\chi=(-4/\cdot)$ if
+$w$ is odd and trivial if $w$ is even. A prime $p\ge5$ is \emph{admissible} for
+$r$ if it lies in the congruence class given in the table; such $p$ are good and
+prime to $d$.
+
+\begin{table}[ht]
+\caption{Exceptional eta-powers. The form is $G_{r,d}=\eta(d\tau)^r=q^\nu f(q^d)^r$,
+of weight $w$; the last column is the class of admissible primes.}\label{tab:eta}
+\begin{tabular}{rrrrl}
+\toprule
+$r$ & $d$ & $\nu=dr/24$ & $w=r/2$ & admissible $p\ge5$\\
+\midrule
+4 & 6 & 1 & 2 & $p\equiv2\pmod3$\\
+6 & 4 & 1 & 3 & $p\equiv3\pmod4$\\
+8 & 3 & 1 & 4 & $p\equiv2\pmod3$\\
+10 & 12 & 5 & 5 & $p\equiv3\pmod4$\\
+14 & 12 & 7 & 7 & $p\equiv2\pmod3$\\
+26 & 12 & 13 & 13 & $p\equiv11\pmod{12}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Exact annihilation]\label{prop:annihilation}
+For every row of \cref{tab:eta} and every admissible prime $p$,
+$G_{r,d}|T_p=0$. Hence \eqref{eq:zero-slope} holds with
+$\lambda_p=-\chi(p)p^{w-1}$.
+\end{proposition}
+
+\begin{proof}
+For $r=4,6,8$ the form is itself an eigenform with complex multiplication, by
+$\Q(\sqrt{-3})$, $\Q(i)$, $\Q(\sqrt{-3})$ respectively. For $r=10,14,26$, Serre's
+description \cite{Serre} writes $G_{r,d}$ as a linear combination of CM newforms
+in one space of fixed level and character, with CM by $\Q(i)$, $\Q(\sqrt{-3})$,
+and both, respectively. At an admissible prime every constituent has $a(p)=0$
+(for $r=26$, $p\equiv11\pmod{12}$ is inert in both $\Q(i)$ and $\Q(\sqrt{-3})$),
+so $T_p$ kills $G_{r,d}$ by linearity. The formula for $G|U_p$ then follows from
+\eqref{eq:Tp}, and iterating gives \eqref{eq:zero-slope}.
+\end{proof}
+
+Fix $k\ge2$ and integers $B,C\ge1$. For $a\ge0$ define
+\[
+  F^{(k)}_{a,r}(q)=f(q)^r\,f(q^k)^{p^aB}\,f(q)^{-p^aC}=\sum_{n\ge0}c^{(k)}_{a,r}(n)q^n .
+\]
+When $p^aC>r$ this is the weighted partition generating function
+$f(q^k)^{p^aB}/f(q)^{p^aC-r}$; for smaller $a$ it is still an integral power
+series with constant term $1$, which is all the proofs use.
+
+\begin{theorem}[Congruences uniform in $k$]\label{thm:eta-congruences}
+Fix a row of \cref{tab:eta}, an admissible prime $p$, integers $k\ge2$, $B,C\ge1$,
+and $A\ge1$. For $1\le j\le A$ let $b_j$ be the least residue with
+$db_j+\nu\equiv0\pmod{p^j}$. Then
+\[
+  c^{(k)}_{A,r}(p^jn+b_j)\equiv0\pmod{p^{\min\{A-j+1,\,(w-1)\lceil j/2\rceil\}}}
+  \qquad(n\ge0).
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:annihilation} and \eqref{eq:zero-slope}, $G_{r,d}|U_p^j$ is
+$\lambda_p^{\lceil j/2\rceil}$ times $G_{r,d}$ or $G_{r,d}|V_p$, so
+$v_p(G_{r,d}|U_p^j)\ge(w-1)\lceil j/2\rceil$. By \cref{lem:shifted},
+$S_{p^j,b_j}Q_r$ is divisible by the same power of $p$, and \cref{thm:transfer},
+with $H_1=f(q^k)$, $b_1=B$, $H_2=f(q)$, $b_2=-C$, transfers this to $F^{(k)}_{A,r}$
+modulo $p^{A-j+1}$.
+\end{proof}
+
+Taking $A=w-1$, $B=C=1$ and $j=1$ gives the full factor $p^{w-1}$ at the first
+level. For example, for every $k\ge2$,
+\begin{align*}
+  c_{k,2401,2391}(7n+6)&\equiv0\pmod{7^4}&&(r=10,\ p=7),\\
+  c_{k,15625,15611}(5n+4)&\equiv0\pmod{5^6}&&(r=14,\ p=5),\\
+  c_{k,11^{12},11^{12}-26}(11n+9)&\equiv0\pmod{11^{12}}&&(r=26,\ p=11).
+\end{align*}
+
+The exact identity \eqref{eq:zero-slope} also gives the exact valuation of the
+first coefficient in suitable progressions. For $h\ge1$ put
+\[
+  \Gamma_h=\frac{r(p^{2h}-1)}{24}\in\Z
+\]
+(an integer since $24\mid p^2-1$ for $p\ge5$).
+
+\begin{theorem}[Exact valuations]\label{thm:eta-descent}
+Fix a row of \cref{tab:eta}, an admissible prime $p$, integers $k\ge2$,
+$B,C\ge1$ and $h\ge1$, and an integer $A$ with $A-h(w+1)+2>0$. Then for all
+$n\ge0$
+\[
+  \frac{c^{(k)}_{A,r}(p^{2h}n+\Gamma_h)}{p^{h(w-1)}}\equiv(-\chi(p))^h\,
+  c^{(k)}_{A-2h,r}(n)\pmod{p^{A-h(w+1)+2}} .
+\]
+Consequently $v_p\bigl(c^{(k)}_{A,r}(\Gamma_h)\bigr)=h(w-1)$.
+\end{theorem}
+
+\begin{proof}
+Let $b$ be the least residue with $db+\nu\equiv0\pmod{p^{2h-1}}$, and put
+$\rho=(db+\nu)/p^{2h-1}$ and $m_0=(p\nu-\rho)/d$. Comparing \cref{lem:shifted}
+with the exact identity $G_{r,d}|U_p^{2h-1}=\lambda_p^hG_{r,d}|V_p$ gives
+\[
+  S_{p^{2h-1},b}Q_r=\lambda_p^h\,q^{m_0}\,Q_r(q^p),
+\]
+so in particular $m_0$ is a nonnegative integer. The coefficient of $q^{pn+m_0}$
+on the left is the coefficient of $Q_r$ at
+$p^{2h}n+p^{2h-1}m_0+b=p^{2h}n+\nu(p^{2h}-1)/d=p^{2h}n+\Gamma_h$. Now apply
+\cref{thm:transfer} at level $2h-1$: modulo $p^{A-2h+2}$,
+\[
+  S_{p^{2h-1},b}F^{(k)}_{A,r}\equiv W_{A-2h+1}(q)\,\lambda_p^h\,q^{m_0}Q_r(q^p).
+\]
+Since $\lambda_p^h=(-\chi(p))^hp^{h(w-1)}$, dividing by $p^{h(w-1)}$ leaves the
+modulus $p^{A-h(w+1)+2}$. By \cref{lem:frobenius} (with $j=1$),
+$W_{A-2h+1}(q)\equiv W_{A-2h}(q^p)\pmod{p^{A-2h+1}}$, and $A-2h+1\ge A-h(w+1)+2$.
+Since $W_{A-2h}(q^p)Q_r(q^p)=F^{(k)}_{A-2h,r}(q^p)$, comparing the coefficients of
+$q^{pn+m_0}$ proves the congruence. For $n=0$ the right side is
+$(-\chi(p))^h$, a unit, which gives the valuation.
+\end{proof}
+
+\begin{remark}[Precision]\label{rem:precision}
+Within this argument, the full factor $p^{w-1}$ in \cref{thm:eta-congruences}
+requires $A\ge w-1$, and \cref{thm:eta-descent} has positive precision up to depth
+$h=H$ exactly when $A\ge H(w+1)-1$. These are limits of the present method, not
+claims of optimality.
+\end{remark}

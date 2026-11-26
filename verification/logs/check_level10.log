@@ -1,0 +1,49 @@
+
+== The product Q* and the reconstructed eigenform
+  [ok]   exponent pattern of Q* modulo 10 is (1,2,2,3,2,3,2,2,1,6)
+  [ok]   a(1) = 1, a(2) = -1 - i
+  [ok]   g is a normalized Hecke eigenform with chi(3) = -i (all relations a(pn), pn < 1500)
+  [ok]   AUDIT: with the draft's chi(3) = +i the Hecke relations fail (e.g. a(9) != a(3)^2 - 9 chi(3))
+  [ok]   a(3) = (-2+2i), a(9) = (0+1i) = a(3)^2 - 9 chi(3) forces chi(3) = -i
+  [ok]   a(53) = 53(1 - i)
+  [ok]   chi(53) = chi(3) = -i in this embedding (the draft states +i)
+  [ok]   Tr a(53) = 106, Tr a(106) = -212 (LMFDB trace data)
+  [ok]   a(p) = 0 for good primes p < 1500 only at [79] (a CM form would vanish at half the primes)
+  [ok]   direct coefficient a(53^2) = (0-2809i) = -53^2 i
+  [ok]   a(53^2) = a(53)^2 - chi(53) 53^2 holds with chi(53) = -i and fails with +i
+  [ok]   1 - i is a unit at the primes above 53 (norm 2), so v(a(53)) = 1 and 2v = w - 1 = 2: critical
+
+== Proposition 8.1: Robins' criterion and Sturm bound
+  [ok]   the two sums in Robins' criterion are both 2
+  [ok]   cusp orders (per unit width) by eps = gcd(10,c): {1: ['1/10'], 2: ['1/5'], 5: ['1/2'], 10: ['1', '2']}
+  [ok]   [SL2(Z):Gamma_1(10)] = 72, Sturm bound 3*72/12 = 18
+
+== Draft Proposition 7.3: arithmetic of the recurrence (u, v) = (1 - i, i)
+  [ok]   R_j = 0 mod 53 exactly when j = 17 mod 18 (j < 400)
+  [ok]   R_(j+18) = -i R_j mod 53
+  [ok]   R_17 = 40545(1 - i) = 53*765(1 - i), v_53 = 1
+  [ok]   z + 1/z = (u^2 - 2v)/v = -4 exactly (z = lambda/mu)
+  [ok]   discriminant u^2 - 4v = -6i, nonzero mod 53 (distinct roots)
+  [ok]   the square roots of -1 mod 53 are 23 and 30
+  [ok]   z^3 = 4 + 15z, z^6 = 3 + 15z, z^9 = -1, z^18 = 1 in F_53[z]/(z^2+4z+1)
+  [ok]   z has exact order 18
+  [ok]   z^2 + 4z + 1 is irreducible mod 53 (z lies in F_(53^2))
+
+== The correct recurrence for g: (u, v) = (1 - i, -i)
+  [ok]   R_j = 1, 1 - i, -i, 0, 1, 1 - i, -i, 0, ... (exact period 4)
+  [ok]   R_j = 0 exactly (in Z[i]) iff j = 3 mod 4
+  [ok]   X^2 - (1-i)X - i = (X - 1)(X + i): roots 1 and -i, ratio i of order 4 (Theorem 7.1 with L = 4)
+  [ok]   z + 1/z = (u^2 - 2v)/v = 0, i.e. z = +-i
+  [ok]   a(53^j) = P_j = 53^j R_j for j < 20
+  [ok]   P_1, P_2 agree with the directly computed a(53), a(53^2)
+  [ok]   g|U_53 = 53 (R_1 g - 53 v R_0 g|V_53) on all coefficients in range
+  [ok]   AUDIT: Re a(53^17) = 53^17 (valuation 17); the draft's value 53^17*40545 (valuation 18) is wrong
+  [ok]   a(53^3) = a(53^7) = 0 and a(53^4) = 53^4: exact enhancement at j = 3 mod 4
+
+== Theorem 8.3 mechanism at the first level (j = 1)
+  [ok]   S_(53,52) Q = 0 mod 53 (gain e_1 = t = 1)
+  [ok]   A = 1: S_(53,52) P_A = Q^(-53^(A-1)) S_(53,52) Q mod 53^1, and p_A(53n + 52) = 0 mod 53
+  [ok]   A = 2: S_(53,52) P_A = Q^(-53^(A-1)) S_(53,52) Q mod 53^2, and p_A(53n + 52) = 0 mod 53
+  [ok]   all e_n >= 1, so P_A has nonnegative coefficients (periodic colours (53^A - 1) e_n)
+
+-- check_level10: 37 passed, 0 failed

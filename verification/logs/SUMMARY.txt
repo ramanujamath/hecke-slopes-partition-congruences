@@ -1,0 +1,7 @@
+-- check_frobenius: 4 passed, 0 failed   [0.9s]
+-- check_local_dynamics: 21 passed, 0 failed   [1.7s]
+-- check_eta_powers: 48 passed, 0 failed   [25.4s]
+-- check_delta: 13 passed, 0 failed   [6.1s]
+-- check_level10: 37 passed, 0 failed   [2.5s]
+-- check_level10_deep: 4 passed, 0 failed   [69.8s]
+ALL PASSED

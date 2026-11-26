@@ -1,0 +1,6 @@
+  [ok]   the fast mod-M product agrees with the exact product for n < 200
+  [ok]   T(53^2 n) = 53^2 Im a(n) for 1 <= n <= 52 (prediction with chi(53) = -i)
+  [ok]   AUDIT: the draft's prediction T(53^2 n) = 3 * 53^2 Im a(n) fails
+  [ok]   T(53^3) = Re a(53^3) = 0 mod M (correct data); the draft predicts -4*53^3 = -595508
+
+-- check_level10_deep: 4 passed, 0 failed

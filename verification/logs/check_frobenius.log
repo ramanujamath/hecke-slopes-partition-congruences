@@ -1,0 +1,12 @@
+
+== Lemma 2.1
+  [ok]   H(q)^(+-p^A) = H(q^(p^j))^(+-p^(A-j)) (mod p^(A-j+1)): 128 cases, 400 coefficients each
+  [ok]   the modulus is attained (fails mod p^(A-j+2)) in 128/128 random cases
+
+== Theorem 2.2 (extraction transfer)
+  [ok]   S_(p^j,beta) F_A = U_(A-j) S_(p^j,beta) Q (mod p^(A-j+1)) in 256 cases
+
+== Lemma 3.2 (shifted extraction)
+  [ok]   (q^nu Q(q^d)) | U_(p^j) = q^(rho_j) (S_(p^j,beta_j) Q)(q^d) for six (p,d,nu) and j = 1,2
+
+-- check_frobenius: 4 passed, 0 failed

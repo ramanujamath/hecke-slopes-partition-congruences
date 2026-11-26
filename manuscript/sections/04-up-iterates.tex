@@ -1,0 +1,87 @@
+\section{Iterating \texorpdfstring{$U_p$}{U\_p} on an eigenform}\label{sec:up}
+
+Let $G=\sum_{n\ge1}a(n)q^n$ be a normalized eigenform of weight $w$, level $N$
+and nebentypus $\chi$, let $p\nmid N$ be a good prime, and use the notation
+\eqref{eq:s-alpha-beta}. By \eqref{eq:Tp},
+\begin{equation}\label{eq:Up-once}
+  G|U_p=\alpha G-\beta\,G|V_p .
+\end{equation}
+Define integers (or algebraic integers) $P_j$ by
+\[
+  P_{-1}=0,\qquad P_0=1,\qquad P_{j+1}=\alpha P_j-\beta P_{j-1}\quad(j\ge0).
+\]
+
+\begin{theorem}[Iterates of $U_p$]\label{thm:iterates}
+For every $j\ge0$,
+\[
+  G|U_p^j=P_j\,G-\beta P_{j-1}\,G|V_p ,\qquad\text{where}\qquad
+  P_j=\sum_{r=0}^{\lfloor j/2\rfloor}(-1)^r\binom{j-r}{r}\beta^r\alpha^{j-2r}.
+\]
+In particular $a(p^j)=P_j$.
+\end{theorem}
+
+\begin{proof}
+For $j=0,1$ the identity is trivial or \eqref{eq:Up-once}. Applying $U_p$ to the
+identity for $j$ and using $G|V_pU_p=G$ and \eqref{eq:Up-once} gives
+$G|U_p^{j+1}=(\alpha P_j-\beta P_{j-1})G-\beta P_jG|V_p$, which is the identity for
+$j+1$. The displayed sum satisfies the same recurrence with the same initial
+values. Finally, the coefficient of $q$ in $G|U_p^j$ is $a(p^j)$, and $G|V_p$ has no
+$q^1$ term.
+\end{proof}
+
+The next identity is purely formal; it does not require an eigenform.
+
+\begin{lemma}[Extraction from a shifted series]\label{lem:shifted}
+Let $H(q)=q^\nu Q(q^d)$ with $Q=\sum_{n\ge0}b(n)q^n\in\Zq$, $\nu,d\ge1$ and
+$(d,p)=1$. For $j\ge1$ let $0\le b_j<p^j$ be the residue with
+$db_j+\nu\equiv0\pmod{p^j}$, and put $\rho_j=(db_j+\nu)/p^j$. Then
+\[
+  H|U_p^j=q^{\rho_j}\,\bigl(S_{p^j,b_j}Q\bigr)(q^d).
+\]
+\end{lemma}
+
+\begin{proof}
+The term $q^{\nu+dn}$ survives $U_p^j=U_{p^j}$ exactly when
+$p^j\mid\nu+dn$, i.e.\ when $n\equiv b_j\pmod{p^j}$. Writing $n=p^jm+b_j$, its image
+is $q^{\rho_j+dm}$.
+\end{proof}
+
+For the eigenforms of this and the next section we assume $G=q\,Q(q^d)$, so
+\cref{lem:shifted} is used with $\nu=1$; larger values of $\nu$ appear for the
+eta-powers in \cref{sec:eta}.
+
+\begin{theorem}[Guaranteed divisibility]\label{thm:divisibility}
+Assume $G\in\Zq$ and $\chi(p)\in\{\pm1\}$. Put
+\[
+  e_{2h}=h\min(2t,s),\qquad e_{2h+1}=h\min(2t,s)+\min(t,s)\qquad(h\ge0),
+\]
+with $e_j=\lceil j/2\rceil s$ when $t=\infty$. Then $G|U_p^j\in p^{e_j}\Zq$ for
+every $j\ge0$.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:iterates} it suffices to show that $v_p(P_j)\ge e_j$ and
+$v_p(\beta P_{j-1})\ge e_j$. The recurrence gives
+$v_p(P_{j+1})\ge\min\{t+v_p(P_j),\,s+v_p(P_{j-1})\}$ with $v_p(P_0)=0$ and
+$v_p(P_1)=t$, and the numbers $e_j$ satisfy $e_{j+1}\le\min\{t+e_j,s+e_{j-1}\}$,
+$e_0=0$, $e_1\le t$; so $v_p(P_j)\ge e_j$ by induction. Moreover
+$v_p(\beta P_{j-1})\ge s+e_{j-1}\ge e_j$.
+\end{proof}
+
+Combining \cref{thm:transfer,thm:divisibility} gives the general statement.
+
+\begin{theorem}[Hecke--Frobenius transfer]\label{thm:hecke-frobenius}
+Assume $G=q\,Q(q^d)$ with $(d,p)=1$ satisfies the hypotheses of
+\cref{thm:divisibility}, and let $F_A$ be as in \cref{thm:transfer}. For
+$1\le j\le A$ let $0\le b_j<p^j$ satisfy $db_j+1\equiv0\pmod{p^j}$. Then
+\[
+  S_{p^j,b_j}F_A\equiv0\pmod{p^{\min(A-j+1,\,e_j)}}\qquad(1\le j\le A).
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:shifted} with $\nu=1$, $G|U_p^j$ is a power of $q$ times
+$(S_{p^j,b_j}Q)(q^d)$, so \cref{thm:divisibility} gives
+$S_{p^j,b_j}Q\in p^{e_j}\Zq$. \Cref{thm:transfer} identifies $S_{p^j,b_j}F_A$ with
+$W_{A-j}\cdot S_{p^j,b_j}Q$ modulo $p^{A-j+1}$.
+\end{proof}

@@ -1,0 +1,119 @@
+\section{The three slope regimes}\label{sec:slopes}
+
+We keep the hypotheses of \cref{thm:divisibility}: $G\in\Zq$ is a normalized
+eigenform, $p$ is a good prime, $\chi(p)=\pm1$, and $s,\alpha,\beta,t$ are as in
+\eqref{eq:s-alpha-beta}. The coefficient $P_j$ in \cref{thm:iterates} is a sum of
+terms $\beta^r\alpha^{j-2r}$ of valuation $rs+(j-2r)t=jt+r(s-2t)$. Which term
+dominates depends on the sign of $s-2t$.
+
+\subsection{Small slope}
+\begin{theorem}[Small slope]\label{thm:small}
+Suppose $0<t<s/2$ and write $\alpha=p^tu$ with $p\nmid u$. Then for all $j\ge0$
+\[
+  p^{-jt}\,G|U_p^j\equiv u^jG\pmod{p^{s-2t}} .
+\]
+Consequently $v_p(G|U_p^j)=jt$ and $v_p(a(p^j))=jt$.
+\end{theorem}
+
+\begin{proof}
+In the formula for $P_j$ the term $r=0$ is $\alpha^j=p^{jt}u^j$, and every term
+with $r\ge1$ has valuation at least $jt+(s-2t)$. The second coefficient
+$\beta P_{j-1}$ has valuation at least $s+(j-1)t=jt+(s-t)\ge jt+(s-2t)$. Since
+$s-2t\ge1$ and $a(1)=1$, the coefficient of $q$ shows that the valuation is
+exactly $jt$.
+\end{proof}
+
+\subsection{Critical slope}
+Suppose $2t=s$ and write $\alpha=p^tu$, $\beta=p^{2t}v$, so $v=\chi(p)$ is a unit.
+Define the \emph{normalized sequence}
+\[
+  R_{-1}=0,\qquad R_0=1,\qquad R_{j+1}=uR_j-vR_{j-1}.
+\]
+
+\begin{theorem}[Critical slope]\label{thm:critical}
+If $2t=s$, then $P_j=p^{jt}R_j$ and
+\[
+  p^{-jt}\,G|U_p^j=R_j\,G-p^tvR_{j-1}\,G|V_p ;
+\]
+in particular $p^{-jt}G|U_p^j\equiv R_jG\pmod{p^t}$. Thus if $p\nmid R_j$ the
+valuation of $G|U_p^j$ is exactly $jt$, and if $p\mid R_j$ it is at least $jt+1$.
+\end{theorem}
+
+\begin{proof}
+Both $P_j$ and $p^{jt}R_j$ satisfy $X_{j+1}=\alpha X_j-\beta X_{j-1}$ with the
+same initial values. Substitute into \cref{thm:iterates}.
+\end{proof}
+
+When the roots of the normalized polynomial have a ratio that is a root of
+unity, the sequence $R_j$ is periodic and the iterates of $U_p$ repeat exactly.
+
+\begin{theorem}[Exact cycles at critical slope]\label{thm:cycle}
+Assume $2t=s$, write
+\[
+  X^2-uX+v=(X-\lambda)(X-\mu)\qquad(\lambda\neq\mu),
+\]
+and suppose that $\lambda/\mu$ is a root of unity of exact order $L\ge2$. Then
+for every $h\ge1$
+\[
+  G|U_p^{Lh}=(p^t\mu)^{Lh}\,G,\qquad G|U_p^{Lh-1}=(p^t\mu)^{Lh}\,G|V_p .
+\]
+In particular the level $Lh-1$ gains one extra factor $p^t$ compared with
+$p^{t(Lh-1)}$.
+\end{theorem}
+
+\begin{proof}
+Here $R_j=(\lambda^{j+1}-\mu^{j+1})/(\lambda-\mu)$. Since $\lambda^L=\mu^L$ we get
+$R_{Lh-1}=0$, $R_{Lh}=\mu^{Lh}$, and
+$R_{Lh-2}=\mu^{Lh}(\lambda^{-1}-\mu^{-1})/(\lambda-\mu)=-\mu^{Lh}/v$, using
+$\lambda\mu=v$. Substitute these values into \cref{thm:critical}.
+\end{proof}
+
+\subsection{Large slope}
+\begin{theorem}[Large slope]\label{thm:large}
+Suppose $2t>s$ and put $\kappa=\min(2t-s,t)>0$. Then for every $h\ge1$
+\[
+  p^{-hs}\,G|U_p^{2h}\equiv(-\chi(p))^hG\pmod{p^\kappa}.
+\]
+In particular $v_p(G|U_p^{2h})=v_p(a(p^{2h}))=hs$.
+\end{theorem}
+
+\begin{proof}
+In $P_{2h}$ the term $r=h$ equals $(-\beta)^h=(-\chi(p))^hp^{hs}$, and every other
+term has valuation at least $hs+(2t-s)$. In $P_{2h-1}$ every term has valuation at
+least $(h-1)s+t$, so $v_p(\beta P_{2h-1})\ge hs+t$.
+\end{proof}
+
+\subsection{The case $a(p)=0$}
+If $\alpha=0$ then $P_{2h}=(-\beta)^h$ and $P_{2h-1}=0$, so
+\begin{equation}\label{eq:zero-slope}
+  G|U_p^{2h}=\lambda_p^hG,\qquad G|U_p^{2h-1}=\lambda_p^hG|V_p,\qquad
+  \lambda_p=-\chi(p)p^{w-1}.
+\end{equation}
+
+\subsection{Coefficient fields}
+Let $K$ be the coefficient field of $G$, $\mathcal O_K$ its ring of integers and
+$\mathfrak p$ a prime of $\mathcal O_K$ above $p$; normalize $v_{\mathfrak p}$ by
+$v_{\mathfrak p}(\pi)=1$ for a uniformizer $\pi$, and let
+$e=v_{\mathfrak p}(p)$. Since $\chi(p)$ is a root of unity it is a
+$\mathfrak p$-adic unit, and all of the above goes through over the completion of
+$\mathcal O_K$ at $\mathfrak p$, with the regimes now decided by comparing
+$2v_{\mathfrak p}(a(p))$ with $e(w-1)$. At critical slope one divides by the
+appropriate power of $\pi$ and obtains the sequence $R_j$ over $\mathcal O_K$.
+This version is used in \cref{sec:level10}, where $K=\Q(i)$ and $p=53$ splits
+($e=1$).
+
+\begin{table}[ht]
+\caption{The slope regimes for an integral eigenform. Here $s=w-1$,
+$t=v_p(a(p))$, $u$ is the unit part of $a(p)$, and $e_j$ is the guaranteed
+exponent of \cref{thm:divisibility}.}\label{tab:regimes}
+\begin{tabular}{llll}
+\toprule
+regime & condition & $e_j$ & behaviour of $U_p$-iterates\\
+\midrule
+small & $0<t<s/2$ & $jt$ & $p^{-jt}G|U_p^j\equiv u^jG\pmod{p^{s-2t}}$\\
+critical & $2t=s$ & $jt$ & governed by $R_j$; extra factor where $p\mid R_j$\\
+large & $2t>s$ & $e_{2h}=hs$ & $p^{-hs}G|U_p^{2h}\equiv(-\chi(p))^hG\pmod{p^\kappa}$\\
+$a(p)=0$ & $t=\infty$ & $\lceil j/2\rceil s$ & exact alternation \eqref{eq:zero-slope}\\
+\bottomrule
+\end{tabular}
+\end{table}

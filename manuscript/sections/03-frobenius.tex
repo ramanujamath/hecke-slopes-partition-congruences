@@ -1,0 +1,46 @@
+\section{Extraction and the Frobenius lemma}\label{sec:frobenius}
+
+\begin{lemma}[Frobenius lemma]\label{lem:frobenius}
+Let $H\in1+q\Zq$, let $p$ be prime and let $A\ge j\ge1$. Then
+\[
+  H(q)^{p^A}\equiv H\bigl(q^{p^j}\bigr)^{p^{A-j}}\pmod{p^{A-j+1}} .
+\]
+The same holds with $H$ replaced by any integral power $H^b$, $b\in\Z$, on both
+sides.
+\end{lemma}
+
+\begin{proof}
+For any $X\in\Zq$ we have $X(q)^p\equiv X(q^p)\pmod p$, because the
+multinomial coefficients other than the extreme ones are divisible by $p$ and
+$a^p\equiv a\pmod p$ for integers $a$. Since $H(q^p)$ is invertible in $\Zq$,
+this gives $H(q)^p/H(q^p)\in1+p\Zq$. If $X\in1+p\Zq$, then by induction
+$X^{p^r}\equiv1\pmod{p^{r+1}}$. Hence
+$H(q^{p^i})^{p^{A-i}}\equiv H(q^{p^{i+1}})^{p^{A-i-1}}\pmod{p^{A-i}}$ for each
+$i$, and chaining these congruences for $i=0,1,\dots,j-1$ proves the claim,
+the weakest modulus being $p^{A-j+1}$. Replacing $H$ by $H^b$ (again a series
+with constant term $1$) gives the last statement.
+\end{proof}
+
+\begin{theorem}[Transfer through extraction]\label{thm:transfer}
+Let $Q\in\Zq$, let $H_1,\dots,H_m\in1+q\Zq$, let $b_1,\dots,b_m\in\Z$ and
+$A\ge1$, and put
+\[
+  F_A(q)=Q(q)\prod_{\ell=1}^mH_\ell(q)^{p^Ab_\ell},\qquad
+  W_{A-j}(q)=\prod_{\ell=1}^mH_\ell(q)^{p^{A-j}b_\ell}\quad(1\le j\le A).
+\]
+Then for every $1\le j\le A$ and every residue $0\le b<p^j$,
+\[
+  S_{p^j,b}F_A\equiv W_{A-j}\cdot S_{p^j,b}Q\pmod{p^{A-j+1}} .
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:frobenius}, $F_A(q)\equiv Q(q)\,W_{A-j}(q^{p^j})\pmod{p^{A-j+1}}$.
+The second factor contains only powers $q^{p^jm}$, so extracting the
+coefficients in the residue class $b\bmod p^j$ gives the product on the right.
+\end{proof}
+
+\begin{remark}\label{rem:transfer-euler}
+We use \cref{thm:transfer} with $H_\ell(q)=f(q^{k_\ell})$. Negative exponents
+$b_\ell$ are allowed because each Euler factor has constant term $1$.
+\end{remark}

@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Zq}{\Z[[q]]}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Bern}{\mathrm{B}_2}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\ol}{\overline}
+
+\begin{document}
+
+\title[Hecke slopes and prime-power partition congruences]{Hecke slopes, Frobenius lifting,\\ and prime-power partition congruences}
+
+\author{Sumit Kumar Jha}
+\address{Independent researcher, Greater Noida, India}
+\email{sumitkumarjha75@gmail.com}
+
+\subjclass[2020]{Primary 11F33, 11P83; Secondary 05A17, 11F11, 11F20}
+\keywords{Partition congruences; Hecke operators; $p$-adic slopes; eta-products;
+weighted $k$-regular partitions; generalized eta-products; CM forms}
+
+\begin{abstract}
+We describe a simple way to turn the action of a Hecke operator on a modular
+eigenform into congruences modulo prime powers for partition-type generating
+functions. The input is a normalized eigenform $G(\tau)=q\,Q(q^d)$ and the
+second-order recurrence satisfied by its images under repeated application of
+the operator $U_p$. A Frobenius lemma shows that these divisibilities survive
+when $Q$ is multiplied by Euler products raised to powers divisible by $p^A$.
+How strong the resulting congruences are is decided by the $p$-adic valuation
+(the \emph{slope}) of the Hecke eigenvalue $a(p)$: small, critical and large
+slopes each lead to an explicit rescaling law, and the case $a(p)=0$, which
+includes the classical eta-powers with complex multiplication, is the extreme
+case.
+
+We give three applications. First, Serre's six exceptional lacunary eta-powers
+give congruences for weighted $k$-regular partition functions, uniformly in
+$k\ge2$, modulo $p,p^2,p^3,p^4,p^6$ and $p^{12}$ respectively, together with an
+exact formula for the $p$-adic valuation along certain progressions. Second, the
+primes $5$ and $7$, at which Ramanujan's $\Delta$-function has slope one, give
+families of congruences from a form without complex multiplication. Third, a
+weight-three newform of level $10$ is critical at the prime $53$. Its
+normalized Hecke polynomial factors as $(X-1)(X+i)$, so the iterates of $U_{53}$
+repeat exactly with period four, and every fourth level gains an extra factor
+of $53$. Via a product formula for the real part of this newform, this gives
+prime-power congruences and exact valuations for a partition function whose
+number of colours varies periodically with the part size.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sections/01-introduction}
+\input{sections/02-notation}
+\input{sections/03-frobenius}
+\input{sections/04-up-iterates}
+\input{sections/05-slopes}
+\input{sections/06-eta-powers}
+\input{sections/07-delta}
+\input{sections/08-level10}
+\input{sections/09-comparison}
+
+\section*{Declarations}
+\noindent\textbf{Author contributions.} The author conceived the project,
+developed the mathematical arguments, and wrote the manuscript.
+
+\noindent\textbf{Funding.} The author received no external funding for this work.
+
+\noindent\textbf{Data availability.} No new datasets were generated. The
+modular-form data used in \cref{sec:level10} can be recomputed from the product
+in \cref{prop:product}; they agree with the LMFDB data cited there. The
+accompanying repository contains scripts that check the numerical statements of
+the paper.
+
+\noindent\textbf{Conflict of interest.} The author declares that there is no
+conflict of interest.
+
+\input{references}
+
+\end{document}

@@ -1,0 +1,35 @@
+
+== Theorem 3.1 (closed formula)
+  [ok]   P_j = sum_r (-1)^r C(j-r,r) beta^r alpha^(j-2r) for 50 random (alpha, beta), j <= 30
+
+== Exact coefficients of the test forms
+  [ok]   tau(2) = -24, tau(5) = 4830, tau(7) = -16744
+  [ok]   level-11 form: a(2) = -2, a(3) = -1, a(5) = 1
+  [ok]   eta(6t)^4: a(5) = a(11) = 0, a(7) != 0
+
+== Theorem 3.1 on eigenforms
+  [ok]   Delta, p = 5: G|U_p^j = P_j G - beta P_(j-1) G|V_p for j <= 3
+  [ok]   Delta, p = 7: G|U_p^j = P_j G - beta P_(j-1) G|V_p for j <= 2
+  [ok]   eta(t)^2 eta(11t)^2, p = 2: G|U_p^j = P_j G - beta P_(j-1) G|V_p for j <= 6
+  [ok]   eta(t)^2 eta(11t)^2, p = 3: G|U_p^j = P_j G - beta P_(j-1) G|V_p for j <= 4
+  [ok]   eta(6t)^4, p = 5: G|U_p^j = P_j G - beta P_(j-1) G|V_p for j <= 3
+  [ok]   eta(6t)^4, p = 11: G|U_p^j = P_j G - beta P_(j-1) G|V_p for j <= 2
+
+== Theorems 4.1, 4.3, 4.4, 4.5 (all parameters in range)
+  [ok]   Theorem 4.1: v_p of both recurrence coefficients >= e_j (648 parameter sets, j <= 24)
+  [ok]   Theorem 4.3 (small slope): p^(-jt) P_j = u^j and p^(-jt) beta P_(j-1) = 0 mod p^(s-2t); v_p(P_j) = jt
+  [ok]   Theorem 4.4 (critical slope): P_j = p^(jt) R_j and the second coefficient is p^t v R_(j-1)
+  [ok]   Theorem 4.5 (large slope): p^(-hs) P_2h = (-chi(p))^h and second coefficient = 0 mod p^kappa
+
+== Real-form instances
+  [ok]   Delta, p = 5: v_p(tau(p^j)) = j for j <= 8
+  [ok]   Delta, p = 5: p^(-j) Delta|U_p^j = u^j Delta (mod p^9), u = tau(p)/p = 966, j <= 3
+  [ok]   Delta, p = 7: v_p(tau(p^j)) = j for j <= 8
+  [ok]   Delta, p = 7: p^(-j) Delta|U_p^j = u^j Delta (mod p^9), u = tau(p)/p = -2392, j <= 2
+  [ok]   level-11 form at p = 2 (large slope): 2^(-h) G|U_2^(2h) = (-1)^h G (mod 2) for h <= 4
+  [ok]   eta(6t)^4 at p = 5 (a(5) = 0): G|U_5^2 = -5 G exactly
+
+== Theorem 7.1 (finite critical cycle)
+  [ok]   R_(Lh-1) = 0, R_(Lh) = mu^(Lh), and -v R_(Lh-2) = mu^(Lh) for root-of-unity ratios of order 2, 3, 4, 6
+
+-- check_local_dynamics: 21 passed, 0 failed

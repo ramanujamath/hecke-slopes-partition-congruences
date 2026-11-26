@@ -1,0 +1,58 @@
+
+== Table 2 and Proposition 5.1
+  [ok]   r = 4: d = 6, nu = dr/24 = 1, w = 2
+  [ok]   r = 4: G|T_p = 0 for admissible p in [5, 11, 17, 23, 29, 41, 47, 53, 59] (coefficients < 4000)
+  [ok]   r = 4: annihilation fails at every non-admissible prime 5 <= p < 40 ([7, 13, 19, 31, 37])
+  [ok]   r = 6: d = 4, nu = dr/24 = 1, w = 3
+  [ok]   r = 6: G|T_p = 0 for admissible p in [7, 11, 19, 23, 31, 43, 47, 59] (coefficients < 4000)
+  [ok]   r = 6: annihilation fails at every non-admissible prime 5 <= p < 40 ([5, 13, 17, 29, 37])
+  [ok]   r = 8: d = 3, nu = dr/24 = 1, w = 4
+  [ok]   r = 8: G|T_p = 0 for admissible p in [5, 11, 17, 23, 29, 41, 47, 53, 59] (coefficients < 4000)
+  [ok]   r = 8: annihilation fails at every non-admissible prime 5 <= p < 40 ([7, 13, 19, 31, 37])
+  [ok]   r = 10: d = 12, nu = dr/24 = 5, w = 5
+  [ok]   r = 10: G|T_p = 0 for admissible p in [7, 11, 19, 23, 31, 43, 47, 59] (coefficients < 4000)
+  [ok]   r = 10: annihilation fails at every non-admissible prime 5 <= p < 40 ([5, 13, 17, 29, 37])
+  [ok]   r = 14: d = 12, nu = dr/24 = 7, w = 7
+  [ok]   r = 14: G|T_p = 0 for admissible p in [5, 11, 17, 23, 29, 41, 47, 53, 59] (coefficients < 4000)
+  [ok]   r = 14: annihilation fails at every non-admissible prime 5 <= p < 40 ([7, 13, 19, 31, 37])
+  [ok]   r = 26: d = 12, nu = dr/24 = 13, w = 13
+  [ok]   r = 26: G|T_p = 0 for admissible p in [11, 23, 47, 59] (coefficients < 4000)
+  [ok]   r = 26: annihilation fails at every non-admissible prime 5 <= p < 40 ([5, 7, 13, 17, 19, 29, 31, 37])
+
+== Theorem 5.2 (universal congruences)
+  [ok]   r = 4, p = 5: c_A(p^j n + beta_j) = 0 mod p^min(A-j+1,(w-1)ceil(j/2)) (54 cases: k in 2,3,5; (B,C); A <= 3; n < 12)
+  [ok]   r = 4, p = 11: c_A(p^j n + beta_j) = 0 mod p^min(A-j+1,(w-1)ceil(j/2)) (27 cases: k in 2,3,5; (B,C); A <= 2; n < 12)
+  [ok]   r = 6, p = 7: c_A(p^j n + beta_j) = 0 mod p^min(A-j+1,(w-1)ceil(j/2)) (54 cases: k in 2,3,5; (B,C); A <= 3; n < 12)
+  [ok]   r = 6, p = 11: c_A(p^j n + beta_j) = 0 mod p^min(A-j+1,(w-1)ceil(j/2)) (27 cases: k in 2,3,5; (B,C); A <= 2; n < 12)
+  [ok]   r = 8, p = 5: c_A(p^j n + beta_j) = 0 mod p^min(A-j+1,(w-1)ceil(j/2)) (81 cases: k in 2,3,5; (B,C); A <= 4; n < 12)
+  [ok]   r = 10, p = 7: c_A(p^j n + beta_j) = 0 mod p^min(A-j+1,(w-1)ceil(j/2)) (81 cases: k in 2,3,5; (B,C); A <= 4; n < 12)
+  [ok]   r = 14, p = 5: c_A(p^j n + beta_j) = 0 mod p^min(A-j+1,(w-1)ceil(j/2)) (135 cases: k in 2,3,5; (B,C); A <= 6; n < 12)
+  [ok]   r = 26, p = 11: c_A(p^j n + beta_j) = 0 mod p^min(A-j+1,(w-1)ceil(j/2)) (9 cases: k in 2,3,5; (B,C); A <= 1; n < 12)
+
+== The displayed examples
+  [ok]   c_(k,2401,2391)(7n+6) = 0 mod 7^4 for k = 2,3,4,7 and n < 25
+  [ok]     ... and the exponent w-1 = 4 is attained (not all terms divisible by p^5)
+  [ok]   c_(k,15625,15611)(5n+4) = 0 mod 5^6 for k = 2,3,4,7 and n < 25
+  [ok]     ... and the exponent w-1 = 6 is attained (not all terms divisible by p^7)
+  [ok]   c_(k,11^12,11^12-26)(11n+9) = 0 mod 11^12 for k = 2,3,4,7 and n < 25
+  [ok]     ... and the exponent w-1 = 12 is attained (not all terms divisible by p^13)
+
+== Theorem 5.3 (valuation descent)
+  [ok]   r = 4, p = 5, h = 1, A = 2, k = 2: c_A(p^2h n + 4) / p^1 = (-1)^1 c_(A-2h)(n) mod p^1; v_p(c_A(4)) = 1
+  [ok]   r = 4, p = 5, h = 1, A = 2, k = 3: c_A(p^2h n + 4) / p^1 = (-1)^1 c_(A-2h)(n) mod p^1; v_p(c_A(4)) = 1
+  [ok]   r = 4, p = 5, h = 1, A = 3, k = 2: c_A(p^2h n + 4) / p^1 = (-1)^1 c_(A-2h)(n) mod p^2; v_p(c_A(4)) = 1
+  [ok]   r = 4, p = 5, h = 1, A = 3, k = 3: c_A(p^2h n + 4) / p^1 = (-1)^1 c_(A-2h)(n) mod p^2; v_p(c_A(4)) = 1
+  [ok]   r = 6, p = 7, h = 1, A = 3, k = 2: c_A(p^2h n + 12) / p^2 = (1)^1 c_(A-2h)(n) mod p^1; v_p(c_A(12)) = 2
+  [ok]   r = 6, p = 7, h = 1, A = 3, k = 3: c_A(p^2h n + 12) / p^2 = (1)^1 c_(A-2h)(n) mod p^1; v_p(c_A(12)) = 2
+  [ok]   r = 6, p = 7, h = 1, A = 4, k = 2: c_A(p^2h n + 12) / p^2 = (1)^1 c_(A-2h)(n) mod p^2; v_p(c_A(12)) = 2
+  [ok]   r = 6, p = 7, h = 1, A = 4, k = 3: c_A(p^2h n + 12) / p^2 = (1)^1 c_(A-2h)(n) mod p^2; v_p(c_A(12)) = 2
+  [ok]   r = 8, p = 5, h = 1, A = 4, k = 2: c_A(p^2h n + 8) / p^3 = (-1)^1 c_(A-2h)(n) mod p^1; v_p(c_A(8)) = 3
+  [ok]   r = 8, p = 5, h = 1, A = 4, k = 3: c_A(p^2h n + 8) / p^3 = (-1)^1 c_(A-2h)(n) mod p^1; v_p(c_A(8)) = 3
+  [ok]   r = 10, p = 7, h = 1, A = 5, k = 2: c_A(p^2h n + 20) / p^4 = (1)^1 c_(A-2h)(n) mod p^1; v_p(c_A(20)) = 4
+  [ok]   r = 10, p = 7, h = 1, A = 5, k = 3: c_A(p^2h n + 20) / p^4 = (1)^1 c_(A-2h)(n) mod p^1; v_p(c_A(20)) = 4
+  [ok]   r = 4, p = 5, h = 2, A = 5, k = 2: c_A(p^2h n + 104) / p^2 = (-1)^2 c_(A-2h)(n) mod p^1; v_p(c_A(104)) = 2
+  [ok]   r = 4, p = 5, h = 2, A = 5, k = 3: c_A(p^2h n + 104) / p^2 = (-1)^2 c_(A-2h)(n) mod p^1; v_p(c_A(104)) = 2
+  [ok]   r = 6, p = 7, h = 1, A = 5, k = 2: c_A(p^2h n + 12) / p^2 = (1)^1 c_(A-2h)(n) mod p^3; v_p(c_A(12)) = 2
+  [ok]   r = 6, p = 7, h = 1, A = 5, k = 3: c_A(p^2h n + 12) / p^2 = (1)^1 c_(A-2h)(n) mod p^3; v_p(c_A(12)) = 2
+
+-- check_eta_powers: 48 passed, 0 failed

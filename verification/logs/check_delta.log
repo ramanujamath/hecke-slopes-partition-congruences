@@ -1,0 +1,21 @@
+  [ok]   v_5(tau(5)) = v_7(tau(7)) = 1 < 11/2
+
+== Theorem 6.1: congruences
+  [ok]   p = 5: d_A(p^j n + p^j - 1) = 0 mod p^min(A-j+1, j) (81 cases, n < 10)
+  [ok]   p = 7: d_A(p^j n + p^j - 1) = 0 mod p^min(A-j+1, j) (54 cases, n < 10)
+
+== Theorem 6.1: renormalized descent and exact valuation
+  [ok]   p = 5, j = 1, A = 2: d_A(p^j n + p^j - 1)/p^j = u^j d_(A-j)(n) mod p^1, v_p(d_A(p^j - 1)) = 1
+  [ok]   p = 5, j = 1, A = 3: d_A(p^j n + p^j - 1)/p^j = u^j d_(A-j)(n) mod p^2, v_p(d_A(p^j - 1)) = 1
+  [ok]   p = 5, j = 1, A = 4: d_A(p^j n + p^j - 1)/p^j = u^j d_(A-j)(n) mod p^3, v_p(d_A(p^j - 1)) = 1
+  [ok]   p = 5, j = 2, A = 4: d_A(p^j n + p^j - 1)/p^j = u^j d_(A-j)(n) mod p^1, v_p(d_A(p^j - 1)) = 2
+  [ok]   p = 5, j = 2, A = 5: d_A(p^j n + p^j - 1)/p^j = u^j d_(A-j)(n) mod p^2, v_p(d_A(p^j - 1)) = 2
+  [ok]   p = 7, j = 1, A = 2: d_A(p^j n + p^j - 1)/p^j = u^j d_(A-j)(n) mod p^1, v_p(d_A(p^j - 1)) = 1
+  [ok]   p = 7, j = 1, A = 3: d_A(p^j n + p^j - 1)/p^j = u^j d_(A-j)(n) mod p^2, v_p(d_A(p^j - 1)) = 1
+  [ok]   p = 7, j = 2, A = 4: d_A(p^j n + p^j - 1)/p^j = u^j d_(A-j)(n) mod p^1, v_p(d_A(p^j - 1)) = 2
+
+== Displayed examples
+  [ok]   c_(k,125,101)(25n + 24) = 0 mod 25 for 2 <= k <= 11, n < 12
+  [ok]   v_5(c_(k,625,601)(24)) = 2 for 2 <= k <= 11
+
+-- check_delta: 13 passed, 0 failed

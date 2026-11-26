@@ -1,0 +1,102 @@
+\section{Introduction}\label{sec:intro}
+
+For integers $k,r_1,r_2\ge1$ define the weighted $k$-regular partition numbers
+$c_{k,r_1,r_2}(n)$ by
+\[
+  \sum_{n\ge0}c_{k,r_1,r_2}(n)q^n=\frac{f(q^k)^{r_1}}{f(q)^{r_2}},\qquad
+  f(q)=\prod_{n\ge1}(1-q^n).
+\]
+When $r_1=r_2=1$ this counts partitions of $n$ with no part divisible by $k$.
+Banerjee and Kane recently proved congruences modulo primes, holding on sets of
+positive density, for a large family of these numbers \cite{BanerjeeKane}.
+Congruences modulo prime powers for eta-quotients and partition functions have
+also been obtained in several other ways. Atmani, Bayad and Hernane prove
+Ramanujan-type congruences modulo powers of $5,7,11,13$ and $17$ for a
+two-parameter family of eta-quotients \cite{ABH}; Ryan, Scherr, Sirolli and
+Treneer give an algorithm for congruences satisfied by eta-quotients
+\cite{RSST}; Boylan and Swati place suitable partition generating functions in
+spaces that are stable under Hecke operators modulo prime powers \cite{BoylanSwati};
+and O'Sullivan, Stone, Swati and Jin classify exceptional congruences for
+eta-quotient newforms, including extensions to prime powers \cite{OSSJ}.
+
+This paper takes a complementary, local point of view. We start from a single
+modular eigenform $G$ and a single prime $p$, follow exactly how repeated
+application of the operator $U_p$ (which keeps the coefficients whose index is
+divisible by $p$) acts on $G$, and then carry the resulting divisibility over to
+a whole family of partition generating functions by an elementary congruence
+of Frobenius type. The two ingredients are classical; the point of the paper is
+that together they give explicit and uniform results, and that the strength of
+the result is read off from one number, the $p$-adic valuation of the Hecke
+eigenvalue $a(p)$.
+
+\subsection*{The two ingredients}
+If $G$ is a normalized eigenform of weight $w$ and $p$ does not divide its level,
+then $G|U_p^j$ is a combination of $G$ and $G(q^p)$ whose coefficients obey a
+second-order linear recurrence (\cref{thm:iterates}). How divisible these
+coefficients are by $p$ depends on how $2v_p(a(p))$ compares with $w-1$. This
+gives three regimes, small, critical and large slope, plus the extreme case
+$a(p)=0$ (\cref{sec:slopes}, summarized in \cref{tab:regimes}).
+
+The second ingredient is the Frobenius congruence $H(q)^{p^A}\equiv
+H(q^{p^j})^{p^{A-j}}\pmod{p^{A-j+1}}$ for power series $H$ with constant term
+$1$ (\cref{lem:frobenius}). If a series $Q$ is multiplied by such factors, then
+extracting the coefficients in one residue class modulo $p^j$ sees the extra
+factors only through a known unit, modulo $p^{A-j+1}$. So any divisibility of the
+extracted coefficients of $Q$ is inherited by a large family of partition-type
+series (\cref{thm:transfer}).
+
+\subsection*{Applications}
+We give three applications.
+
+\emph{Eta-powers with $a(p)=0$.} Serre's exceptional eta-powers $\eta^r$ with
+$r=4,6,8,10,14,26$ were used by Boylan \cite{Boylan} and Locus--Wagner
+\cite{LocusWagner} to prove congruences modulo primes for coloured partition
+functions. At the relevant primes these forms are actually annihilated by the
+Hecke operator $T_p$, and keeping the full factor $p^{w-1}$ that this produces
+gives prime powers. For every $k\ge2$ we obtain congruences for the
+coefficients of $f(q^k)^{p^AB}/f(q)^{p^AC-r}$; at the first level the moduli are
+$p,p^2,p^3,p^4,p^6,p^{12}$ for $r=4,6,8,10,14,26$. For example,
+\[
+  c_{k,2401,2391}(7n+6)\equiv0\pmod{7^4}\qquad(k\ge2),
+\]
+and we also obtain exact $p$-adic valuations along certain progressions
+(\cref{thm:eta-descent}).
+
+\emph{Ramanujan's $\Delta$ at small slope.} Since $\tau(5)=4830$ and
+$\tau(7)=-16744$, the primes $5$ and $7$ have slope $1<11/2$. This gives, for
+example,
+\[
+  c_{k,125,101}(25n+24)\equiv0\pmod{25}\qquad(k\ge2),
+\]
+and exact valuations such as $v_5(c_{k,625,601}(24))=2$ (\cref{sec:delta}).
+
+\emph{A critical example.} The newform orbit 10.3.c.a in the LMFDB has weight
+$3$, level $10$, coefficient field $\Q(i)$ and no complex multiplication. At the
+prime $53$ one has $a(53)=53(1-i)$, so $2v(a(53))=2=w-1$: the prime is critical.
+In the embedding in which $a(2)=-1-i$, the nebentypus takes the value
+$\chi(53)=-i$, and the normalized Hecke polynomial is
+\[
+  X^2-(1-i)X-i=(X-1)(X+i).
+\]
+Its roots have ratio $i$, so the iterates of $U_{53}$ repeat exactly:
+$g|U_{53}^4=53^4g$ and $g|U_{53}^{4h-1}=53^{4h}\,g(q^{53})$
+(\cref{thm:level10-cycle}). The real part of $g$ has the product expansion
+\[
+  \tfrac12(g+\ol g)=q\,Q(q),\qquad
+  Q(q)=f(q)^2f(q^{10})^4\frac{(q^4,q^6;q^{10})_\infty}{(q,q^9;q^{10})_\infty},
+\]
+and $\cP_A(q)=Q(q)^{1-53^A}$ is the generating function of partitions in which a
+part of size $n$ comes in $(53^A-1)\epsilon(n)$ colours, where $\epsilon(n)$
+depends only on $n\bmod10$. We obtain, for example,
+\[
+  p_6\bigl(53^3n+53^3-1\bigr)\equiv0\pmod{53^4},\qquad
+  v_{53}\bigl(p_7(53^4-1)\bigr)=4
+\]
+(\cref{thm:level10-partitions}).
+
+\subsection*{Organization}
+\Cref{sec:notation} fixes notation. \Cref{sec:frobenius,sec:up} contain the
+Frobenius lemma, the formula for $U_p$-iterates, and the general transfer
+theorem; \cref{sec:slopes} treats the slope regimes. \Cref{sec:eta,sec:delta,sec:level10}
+give the three applications, and \cref{sec:comparison} compares the method with
+earlier work and lists further questions.

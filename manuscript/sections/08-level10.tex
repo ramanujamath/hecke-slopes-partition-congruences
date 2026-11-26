@@ -1,0 +1,168 @@
+\section{A critical example: level 10, weight 3, \texorpdfstring{$p=53$}{p=53}}\label{sec:level10}
+
+\subsection{The newform}
+Let $g=\sum_{n\ge1}a(n)q^n$ be a normalized newform in the LMFDB orbit 10.3.c.a
+\cite{LMFDBspace,LMFDBdata}. It has level $10$, weight $3$, a nebentypus $\chi$
+of order $4$ (conductor $5$), coefficient field $\Q(i)$, and no complex
+multiplication. The orbit consists of $g$ and its complex conjugate $\ol g$; we
+fix $g$ by $a(2)=-1-i$. The value of $\chi$ in this embedding is forced by the
+Hecke relation $a(9)=a(3)^2-9\chi(3)$: from the expansion one has
+$a(3)=-2+2i$ and $a(9)=i$, hence
+\[
+  \chi(3)=-i,\qquad\text{and so}\qquad \chi(53)=\chi(3)=-i
+\]
+because $53\equiv3\pmod{10}$. Pairing $a(2)=-1-i$ with $\chi(3)=+i$ would be
+inconsistent with the Hecke relations: the character $\chi_{10}(3,\cdot)$ of
+\cite{LMFDBchar}, with value $+i$ at $3$, is the nebentypus of $\ol g$, for which
+$a(2)=-1+i$.
+
+The LMFDB trace data give $\Tr a(53)=106$ and $\Tr a(106)=-212$, where $\Tr$ is the
+trace from $\Q(i)$ to $\Q$. Since $a(106)=a(2)a(53)$, writing $a(53)=x+yi$ gives
+$2x=106$ and $2(y-x)=-212$, so
+\[
+  a(53)=53(1-i).
+\]
+The element $1-i$ has norm $2$, so it is a unit at both primes of $\Z[i]$ above
+$53$. Thus $2v(a(53))=2=w-1$ at either prime: $53$ is critical. In the notation of
+\cref{thm:critical} (over $\Z[i]$, with $e=1$),
+\[
+  u=1-i,\qquad v=\chi(53)=-i,\qquad X^2-uX+v=X^2-(1-i)X-i=(X-1)(X+i).
+\]
+
+\subsection{The exact cycle}
+\begin{theorem}\label{thm:level10-cycle}
+The normalized sequence is periodic,
+\[
+  (R_0,R_1,R_2,R_3)=(1,\ 1-i,\ -i,\ 0),\qquad R_{j+4}=R_j,
+\]
+and for every $h\ge1$
+\[
+  g|U_{53}^{4h}=53^{4h}\,g,\qquad g|U_{53}^{4h-1}=53^{4h}\,g|V_{53}.
+\]
+In particular $a(53^j)=53^jR_j$, so $a(53^{4h-1})=0$ and $a(53^{4h})=53^{4h}$.
+\end{theorem}
+
+\begin{proof}
+The roots $\lambda=1$ and $\mu=-i$ are distinct and $\lambda/\mu=i$ has order $L=4$.
+\Cref{thm:cycle} gives the two identities, since $(53\mu)^{4h}=53^{4h}$, and
+$R_j=(1-(-i)^{j+1})/(1+i)$ gives the listed values. The last statement is
+\cref{thm:iterates} together with \cref{thm:critical}.
+\end{proof}
+
+\begin{remark}\label{rem:level10-numerics}
+The first cases can be confirmed directly from the $q$-expansion (computed from
+\cref{prop:product} below): $a(53^2)=-53^2i$, in agreement with
+$a(53)^2-\chi(53)53^2$, and a direct computation of the coefficient of $q^{53^3}$ in
+$g^+$ (modulo the prime $2^{31}-1$) gives $0$, in agreement with $R_3=0$.
+\end{remark}
+
+Let $\ol g$ be the series with complex-conjugated coefficients and put
+\[
+  g^+(q)=\tfrac12\bigl(g(q)+\ol g(q)\bigr)=\sum_{n\ge1}\operatorname{Re}a(n)\,q^n=q\,Q(q).
+\]
+The coefficients of $g$ lie in $\Z[i]$, so $Q\in\Zq$ and $Q(0)=1$. Applying
+\cref{thm:level10-cycle} to $g$ and $\ol g$ and averaging gives
+$g^+|U_{53}^{4h}=53^{4h}g^+$ and $g^+|U_{53}^{4h-1}=53^{4h}g^+|V_{53}$. By
+\cref{lem:shifted} (with $d=\nu=1$, $b_j=53^j-1$, $\rho_j=1$) this means
+\begin{equation}\label{eq:level10-extraction}
+  S_{53^{4h},\,53^{4h}-1}Q=53^{4h}\,Q,\qquad
+  S_{53^{4h-1},\,53^{4h-1}-1}Q=53^{4h}\,q^{52}\,Q(q^{53}).
+\end{equation}
+
+\subsection{A product formula}
+\begin{proposition}[Product identity]\label{prop:product}
+One has
+\[
+  Q(q)=f(q)^2f(q^{10})^4\,\frac{(q^4,q^6;q^{10})_\infty}{(q,q^9;q^{10})_\infty}
+  =\prod_{n\ge1}(1-q^n)^{\epsilon(n)},
+\]
+where $\epsilon(n)$ depends only on $n$ modulo $10$:
+\[
+  \bigl(\epsilon(1),\epsilon(2),\dots,\epsilon(10)\bigr)=(1,2,2,3,2,3,2,2,1,6).
+\]
+\end{proposition}
+
+\begin{proof}
+Denote the middle expression by $Q^*$. For $\delta\ge1$ and $0<g_0<\delta$ define
+the generalized eta function
+$\eta_{\delta,g_0}(\tau)=q^{\frac\delta2\Bern(g_0/\delta)}(q^{g_0},q^{\delta-g_0};q^\delta)_\infty$,
+and put $\eta_{\delta,0}(\tau)=\eta(\delta\tau)^2$; these are the conventions of
+Robins \cite{Robins} and Raji \cite{Raji}. Then
+\[
+  q\,Q^*(q)=\eta_{1,0}\,\eta_{10,0}^2\,\eta_{10,4}\,\eta_{10,1}^{-1}.
+\]
+With exponents $r_{1,0}=1$, $r_{10,0}=2$, $r_{10,4}=1$, $r_{10,1}=-1$, the two sums in
+Robins' criterion are
+\[
+  \sum_{\delta,g_0}\delta\,\Bern(g_0/\delta)\,r_{\delta,g_0}=2,\qquad
+  \sum_{\delta,g_0}\frac{10}{\delta}\,\Bern(0)\,r_{\delta,g_0}=2,
+\]
+so the required congruence conditions hold. For a cusp $a/c$ with $(a,c)=1$ put
+$\varepsilon=(10,c)$. Robins' formula gives the order of vanishing there, divided
+by the width of the cusp, as
+\[
+  \frac1{12}+\frac{\varepsilon^2}{60}+\frac{\varepsilon^2}{20}
+  \Bigl(\Bern\bigl(\{4a/\varepsilon\}\bigr)-\Bern\bigl(\{a/\varepsilon\}\bigr)\Bigr),
+\]
+where $\{x\}$ is the fractional part. For $\varepsilon=1,2,5,10$ this equals
+$\frac1{10}$, $\frac15$, $\frac12$, and $1$ or $2$, respectively; all are positive.
+Hence $qQ^*$ is a cusp form of weight $3$ on $\Gamma_1(10)$.
+
+The index $[SL_2(\Z):\Gamma_1(10)]$ is $72$, so by Sturm's theorem \cite{Sturm} two
+weight-$3$ cusp forms on $\Gamma_1(10)$ that agree through $q^{18}$ are equal. The
+forms $qQ^*$ and $g^+$ agree through $q^{18}$ (compare the LMFDB trace data), so
+$qQ^*=g^+$. The exponent pattern is read off from the product: $f(q)^2$
+contributes $2$ to every $\epsilon(n)$, $f(q^{10})^4$ contributes $4$ when $10\mid n$,
+the numerator $1$ when $n\equiv\pm4\pmod{10}$, and the denominator $-1$ when
+$n\equiv\pm1\pmod{10}$.
+\end{proof}
+
+\subsection{Partitions with periodically many colours}
+For $A\ge1$ define
+\[
+  \cP_A(q)=Q(q)^{1-53^A}=\prod_{n\ge1}(1-q^n)^{-(53^A-1)\epsilon(n)}=\sum_{n\ge0}p_A(n)q^n .
+\]
+Since every $\epsilon(n)\ge1$, $p_A(n)$ counts partitions of $n$ in which a part of
+size $n$ may come in $(53^A-1)\epsilon(n)$ colours; in particular $p_A(n)\ge0$.
+
+\begin{theorem}[Enhanced congruences at $53$]\label{thm:level10-partitions}
+Let $h\ge1$ and $A\ge1$, and put $j=4h-1$.
+\begin{enumerate}[label=(\alph*)]
+\item For all $n\ge0$,
+  $p_A\bigl(53^jn+53^j-1\bigr)\equiv0\pmod{53^{\min\{A-4h+2,\,4h\}}}$; in
+  particular this holds modulo $53^{4h}$ when $A\ge8h-2$.
+\item If $A\ge8h-1$, then for all $n\ge0$
+  \[
+    \frac{p_A\bigl(53^{4h}n+53^{4h}-1\bigr)}{53^{4h}}\equiv p_{A-4h}(n)\pmod{53^{A-8h+2}},
+  \]
+  and consequently $v_{53}\bigl(p_A(53^{4h}-1)\bigr)=4h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\cP_A=Q\cdot(Q^{-1})^{53^A}$. \Cref{thm:transfer}, with $H_1=Q^{-1}$, gives
+\[
+  S_{53^j,53^j-1}\cP_A\equiv Q(q)^{-53^{A-j}}\;S_{53^j,53^j-1}Q\pmod{53^{A-j+1}},
+\]
+and by \eqref{eq:level10-extraction} the second factor is
+$53^{4h}q^{52}Q(q^{53})$. Since $A-j+1=A-4h+2$, this proves (a). For (b), divide
+by $53^{4h}$; the modulus becomes $53^{A-8h+2}$. By \cref{lem:frobenius} (with
+$j=1$), $Q(q)^{-53^{A-j}}\equiv Q(q^{53})^{-53^{A-j-1}}\pmod{53^{A-j}}$, and
+$A-j\ge A-8h+2$. Hence
+\[
+  53^{-4h}S_{53^j,53^j-1}\cP_A\equiv q^{52}\,\bigl(Q^{1-53^{A-4h}}\bigr)(q^{53})
+  =q^{52}\cP_{A-4h}(q^{53})\pmod{53^{A-8h+2}} .
+\]
+The coefficient of $q^{53n+52}$ on the left is $p_A$ at
+$53^j(53n+52)+53^j-1=53^{4h}n+53^{4h}-1$, divided by $53^{4h}$. For $n=0$ the
+right side is $p_{A-4h}(0)=1$.
+\end{proof}
+
+The first cases are
+\[
+  p_6\bigl(53^3n+53^3-1\bigr)\equiv0\pmod{53^4}\quad(n\ge0),\qquad
+  v_{53}\bigl(p_7(53^4-1)\bigr)=4 .
+\]
+The extra factor of $53$ at the levels $j\equiv3\pmod4$ comes from the exact
+cycle of \cref{thm:level10-cycle}, not from a vanishing Hecke eigenvalue: here
+$a(53)\ne0$ and the form has no complex multiplication.

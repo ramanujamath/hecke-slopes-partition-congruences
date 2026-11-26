@@ -1,0 +1,54 @@
+\section{Notation}\label{sec:notation}
+
+\subsection{Power series}
+Throughout, $\tau$ lies in the upper half-plane and $q=e^{2\pi i\tau}$. We
+write $\Zq$ for the ring of formal power series with integer coefficients, and
+congruences between power series are meant coefficient by coefficient. For a
+prime $p$ and a nonzero integer $m$, $v_p(m)$ is the exponent of $p$ in $m$, and
+$v_p(0)=\infty$; for a series $H=\sum h(n)q^n\in\Zq$ we put
+$v_p(H)=\min_nv_p(h(n))$. We write $(a,b)$ for the greatest common divisor.
+
+We use the Euler function and the Dedekind eta function
+\[
+  f(q)=(q;q)_\infty=\prod_{n\ge1}(1-q^n),\qquad \eta(\tau)=q^{1/24}f(q),
+\]
+and the products
+\[
+  (q^a;q^m)_\infty=\prod_{n\ge0}(1-q^{a+mn}),\qquad
+  (q^a,q^b;q^m)_\infty=(q^a;q^m)_\infty(q^b;q^m)_\infty .
+\]
+For $k,r_1,r_2\ge1$ the numbers $c_{k,r_1,r_2}(n)$ are the coefficients of
+$f(q^k)^{r_1}/f(q)^{r_2}$, as in the introduction. $\Bern(x)=x^2-x+\frac16$ is
+the second Bernoulli polynomial.
+
+\subsection{Operators on power series}
+For $H(q)=\sum_{n\ge0}h(n)q^n$, an integer $M\ge1$ and a residue $0\le b<M$ put
+\[
+  S_{M,b}H(q)=\sum_{n\ge0}h(Mn+b)q^n,\qquad
+  (H|U_p)(q)=\sum_{n\ge0}h(pn)q^n,\qquad (H|V_p)(q)=H(q^p).
+\]
+Thus $S_{M,b}$ extracts the coefficients in the progression $b\bmod M$,
+$U_p=S_{p,0}$, and $U_pV_p$ is the identity.
+
+\subsection{Modular forms}
+A modular form $G(\tau)=\sum_{n\ge1}a(n)q^n$ of integral weight $w$ on
+$\Gamma_0(N)$ with nebentypus $\chi$ (a Dirichlet character modulo $N$) is a
+\emph{normalized eigenform} if $a(1)=1$ and $G$ is an eigenvector of all Hecke
+operators. A prime $p\nmid N$ is called \emph{good} for $G$. At a good prime the
+weight-$w$ Hecke operator acts on $q$-expansions by
+\begin{equation}\label{eq:Tp}
+  G|T_p=G|U_p+\chi(p)p^{w-1}G|V_p ,
+\end{equation}
+and for an eigenform $G|T_p=a(p)G$. The coefficients $a(n)$ generate a number
+field, the \emph{coefficient field} of $G$. A form has \emph{complex
+multiplication} (CM) by an imaginary quadratic field $K$ if $a(p)=0$ for every
+prime $p$ that is inert in $K$. We use the congruence subgroups
+\[
+  \Gamma_0(N)=\Bigl\{\begin{pmatrix}a&b\\c&d\end{pmatrix}\in SL_2(\Z):c\equiv0\ (N)\Bigr\},\qquad
+  \Gamma_1(N)=\Bigl\{\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma_0(N):a\equiv d\equiv1\ (N)\Bigr\}.
+\]
+For a good prime $p$ we always write
+\begin{equation}\label{eq:s-alpha-beta}
+  s=w-1,\qquad \alpha=a(p),\qquad \beta=\chi(p)p^{s},\qquad t=v_p(\alpha)\in\Z_{\ge0}\cup\{\infty\}.
+\end{equation}
+The number $t$ is the \emph{slope} of $G$ at $p$.
